@@ -63,9 +63,9 @@ async function main() {
     where: { phone: "+200000000000" },
     update: { password: adminPassword },
     create: {
-      name: "Administrateur KAMEGA Shop",
+      name: "Administrateur KYENIA SHOP",
       phone: "+200000000000",
-      email: "admin@kamegashop.com",
+      email: "admin@kyeniashop.com",
       password: adminPassword,
       role: "ADMIN"
     }

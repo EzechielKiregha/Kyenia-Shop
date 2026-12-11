@@ -14,13 +14,14 @@ const electrolize = Electrolize({
 
 export const metadata: Metadata = {
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
+    icon: "/kyenia-mark.svg",
+    shortcut: "/kyenia-mark.svg",
+    apple: "/kyenia-mark.svg",
   },
-  title: "BOUTIQUE KAMEGA",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: "KYENIA SHOP",
   description:
-    "BOUTIQUE KAMEGA - Habillement Mixte. Style, Élégance, Qualité. Vetements, chaussures et accessoires premium à Butembo.",
+    "KYENIA SHOP — Mode et accessoires, avec une expérience de commande simple sur WhatsApp.",
   keywords: ["shop", "business"],
 };
 

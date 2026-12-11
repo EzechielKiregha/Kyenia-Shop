@@ -44,22 +44,22 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const { data: session } = useSession();
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center gap-2 border-b border-gold-400/15 px-4">
+    <div className="flex h-full flex-col bg-white/70 backdrop-blur-xl dark:bg-zinc-950/75">
+      <div className="flex h-16 items-center gap-2 border-b border-pink-400/15 px-4">
         <Link href="/" className="shrink-0 flex items-center gap-2">
           <Image
-            src="/new-logo.png"
-            alt="BOUTIQUE KAMEGA"
+            src="/kyenia-mark.svg"
+            alt="KYENIA SHOP"
             width={44}
             height={44}
-            className="h-10 w-10 rounded-full border border-gold-400/30"
+            className="h-10 w-10 rounded-full border border-pink-400/30"
             priority
           />
-          <span className="font-display text-sm font-semibold text-gold-gradient">
-            BOUTIQUE KAMEGA
+          <span className="font-display text-sm font-semibold text-pink-gradient">
+            KYENIA SHOP
           </span>
         </Link>
-        <span className="rounded-full bg-gold-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-gold-500 dark:text-gold-400">
+        <span className="rounded-full bg-pink-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-pink-500 dark:text-pink-400">
           Admin
         </span>
       </div>
@@ -75,18 +75,18 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                 href={link.href}
                 onClick={onNavigate}
                 className={cn(
-                  "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-all",
                   isActive
-                    ? "bg-gold-400 text-zinc-900"
-                    : "text-zinc-600 hover:bg-gold-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-gold-950/20 dark:hover:text-gold-500",
+                    ? "bg-pink-600 text-white shadow-sm shadow-pink-600/20"
+                    : "text-zinc-600 hover:bg-pink-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-pink-950/20 dark:hover:text-pink-500",
                 )}
               >
                 <link.icon
                   className={cn(
                     "h-4 w-4",
                     isActive
-                      ? "text-zinc-900"
-                      : "text-gold-500 dark:text-gold-400",
+                      ? "text-white"
+                      : "text-pink-500 dark:text-pink-400",
                   )}
                 />
                 {link.label}
@@ -128,15 +128,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-50 dark:bg-zinc-950">
+    <div className="flex h-screen overflow-hidden bg-[#faf8fa] dark:bg-zinc-950">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-gold-400/15 bg-white dark:bg-zinc-950 lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-white/80 bg-white/65 backdrop-blur-2xl dark:border-zinc-800 dark:bg-zinc-950/70 lg:block">
         <SidebarNav />
       </aside>
 
       {/* Mobile sidebar */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-64 p-0">
+        <SheetContent side="left" className="w-72 rounded-r-3xl border-r border-pink-100 bg-white/95 p-0 backdrop-blur-2xl dark:border-zinc-800 dark:bg-zinc-950/95">
           <SheetTitle className="sr-only">Menu admin</SheetTitle>
           <SidebarNav onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
@@ -144,7 +144,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* Main */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-16 items-center gap-4 border-b border-gold-400/15 bg-white px-4 dark:bg-zinc-950 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-white/80 bg-white/85 px-4 shadow-sm backdrop-blur-2xl dark:border-zinc-800 dark:bg-zinc-950/85 lg:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -152,8 +152,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               </Button>
             </SheetTrigger>
           </Sheet>
-          <span className="text-lg font-bold font-display text-gold-gradient">
-            BOUTIQUE KAMEGA
+          <span className="text-lg font-bold font-display text-pink-gradient">
+            KYENIA SHOP
           </span>
         </header>
         <main className="flex-1 overflow-y-auto">

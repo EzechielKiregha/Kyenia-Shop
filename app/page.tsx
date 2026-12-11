@@ -71,11 +71,11 @@ export default function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-white dark:bg-zinc-950">
         {/* Light mode: subtle warm gradient / Dark mode: dark gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-zinc-50 via-white to-gold-50/30 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-800" />
-        {/* Subtle gold accent lines */}
+        <div className="absolute inset-0 bg-gradient-to-br from-zinc-50 via-white to-pink-50/30 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-800" />
+        {/* Subtle pink accent lines */}
         <div className="absolute inset-0 opacity-20 dark:opacity-10">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-pink-400 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-pink-400 to-transparent" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -84,27 +84,27 @@ export default function Home() {
             <div className="text-center lg:text-left">
               <div className="mb-6 flex justify-center lg:justify-start">
                 <Image
-                  src="/new-logo.png"
-                  alt="BOUTIQUE KAMEGA"
+                  src="/kyenia-mark.svg"
+                  alt="KYENIA SHOP"
                   width={140}
                   height={140}
-                  className="h-28 w-28 rounded-full border-2 border-gold-400/40 shadow-gold"
+                  className="h-28 w-28 rounded-full border-2 border-pink-400/40 shadow-pink"
                   priority
                 />
               </div>
 
               <h1 className="font-display text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-                <span className="text-gold-gradient">BOUTIQUE</span>
+                <span className="text-pink-gradient">KYENIA</span>
                 <br />
-                <span className="text-zinc-900 dark:text-white">KAMEGA</span>
+                <span className="text-zinc-900 dark:text-white">KYENIA</span>
               </h1>
 
               <div className="mt-4 flex items-center justify-center gap-3 lg:justify-start">
-                <span className="h-px w-8 bg-gold-400/60" />
-                <p className="font-display text-sm tracking-[0.2em] text-gold-500 dark:text-gold-400">
+                <span className="h-px w-8 bg-pink-400/60" />
+                <p className="font-display text-sm tracking-[0.2em] text-pink-500 dark:text-pink-400">
                   Style &bull; Élégance &bull; Qualité
                 </p>
-                <span className="h-px w-8 bg-gold-400/60" />
+                <span className="h-px w-8 bg-pink-400/60" />
               </div>
 
               <p className="mt-2 text-sm font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
@@ -113,7 +113,7 @@ export default function Home() {
 
               <p className="mx-auto mt-6 max-w-lg text-base leading-7 text-zinc-600 dark:text-zinc-400 lg:mx-0">
                 Habillez votre style, affirmez votre personnalité. Votre
-                destination mode à Butembo pour des vêtements, chaussures et
+                votre boutique mode, où que vous soyez, pour des vêtements, chaussures et
                 accessoires de qualité.
               </p>
 
@@ -127,11 +127,11 @@ export default function Home() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-gold-400/40 text-gold-600 hover:bg-gold-50 dark:text-gold-400 dark:hover:bg-gold-400/10"
+                  className="border-pink-400/40 text-pink-600 hover:bg-pink-50 dark:text-pink-400 dark:hover:bg-pink-400/10"
                   asChild
                 >
                   <a
-                    href="https://wa.me/243978638104?text=Bonjour%20BOUTIQUE%20KAMEGA%2C%20je%20souhaite%20passer%20une%20commande."
+                    href="https://wa.me/250792893751?text=Bonjour%20KYENIA%20SHOP%2C%20je%20souhaite%20passer%20une%20commande."
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -142,9 +142,9 @@ export default function Home() {
               </div>
 
               {/* Nouvelle Collection badge */}
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-gold-400" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-pink-400/30 bg-pink-400/10 px-4 py-1.5">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-pink-400" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-pink-600 dark:text-pink-400">
                   Nouvelle Collection Disponible
                 </span>
               </div>
@@ -152,10 +152,10 @@ export default function Home() {
 
             {/* Right: Hero image / visual */}
             <div className="relative hidden lg:block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold-400/20 shadow-gold">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-pink-400/20 shadow-pink">
                 <Image
                   src="/real-hero.jpg"
-                  alt="BOUTIQUE KAMEGA - Habillement Mixte"
+                  alt="KYENIA SHOP - Habillement Mixte"
                   fill
                   className="object-cover"
                   priority
@@ -163,7 +163,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent" />
               </div>
               {/* Stats overlay */}
-              <div className="absolute -bottom-4 left-6 right-6 rounded-xl border border-gold-400/20 bg-white/90 p-4 shadow-gold backdrop-blur dark:bg-zinc-900/90">
+              <div className="absolute -bottom-4 left-6 right-6 rounded-xl border border-pink-400/20 bg-white/90 p-4 shadow-pink backdrop-blur dark:bg-zinc-900/90">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs text-zinc-500">Collection actuelle</p>
@@ -172,10 +172,10 @@ export default function Home() {
                       <span className="text-sm text-zinc-400">articles</span>
                     </p>
                   </div>
-                  <div className="h-10 w-px bg-gold-400/20" />
+                  <div className="h-10 w-px bg-pink-400/20" />
                   <div className="text-right">
                     <p className="text-xs text-zinc-500">Disponible</p>
-                    <p className="mt-1 text-sm font-medium text-gold-500 dark:text-gold-400">
+                    <p className="mt-1 text-sm font-medium text-pink-500 dark:text-pink-400">
                       Boutique &amp; En ligne
                     </p>
                   </div>
@@ -185,47 +185,47 @@ export default function Home() {
           </div>
 
           {/* Bottom info bar */}
-          <div className="mt-16 grid grid-cols-2 gap-4 border-t border-gold-400/15 pt-8 sm:grid-cols-4 lg:grid-cols-5">
+          <div className="mt-16 grid grid-cols-2 gap-4 border-t border-pink-400/15 pt-8 sm:grid-cols-4 lg:grid-cols-5">
             <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-              <Truck className="h-4 w-4 text-gold-500 dark:text-gold-400 shrink-0" />
+              <Truck className="h-4 w-4 text-pink-500 dark:text-pink-400 shrink-0" />
               <div>
-                <p className="text-[11px] font-semibold uppercase text-gold-500 dark:text-gold-400">
+                <p className="text-[11px] font-semibold uppercase text-pink-500 dark:text-pink-400">
                   Livraison
                 </p>
                 <p className="text-xs">Disponible</p>
               </div>
             </div>
             <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-              <MessageCircle className="h-4 w-4 text-gold-500 dark:text-gold-400 shrink-0" />
+              <MessageCircle className="h-4 w-4 text-pink-500 dark:text-pink-400 shrink-0" />
               <div>
-                <p className="text-[11px] font-semibold uppercase text-gold-500 dark:text-gold-400">
+                <p className="text-[11px] font-semibold uppercase text-pink-500 dark:text-pink-400">
                   Commandes
                 </p>
                 <p className="text-xs">Via WhatsApp</p>
               </div>
             </div>
             <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-              <Phone className="h-4 w-4 text-gold-500 dark:text-gold-400 shrink-0" />
+              <Phone className="h-4 w-4 text-pink-500 dark:text-pink-400 shrink-0" />
               <div>
-                <p className="text-[11px] font-semibold uppercase text-gold-500 dark:text-gold-400">
+                <p className="text-[11px] font-semibold uppercase text-pink-500 dark:text-pink-400">
                   Téléphone
                 </p>
-                <p className="text-xs">+243 978 638 104</p>
+                <p className="text-xs">+250 792 893 751</p>
               </div>
             </div>
             <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-              <MapPin className="h-4 w-4 text-gold-500 dark:text-gold-400 shrink-0" />
+              <MapPin className="h-4 w-4 text-pink-500 dark:text-pink-400 shrink-0" />
               <div>
-                <p className="text-[11px] font-semibold uppercase text-gold-500 dark:text-gold-400">
-                  Butembo
+                <p className="text-[11px] font-semibold uppercase text-pink-500 dark:text-pink-400">
+                  Plusieurs pays
                 </p>
-                <p className="text-xs">Nord-Kivu, RDC</p>
+                <p className="text-xs">Présence dans plusieurs pays</p>
               </div>
             </div>
             <div className="hidden items-center gap-2 text-zinc-500 dark:text-zinc-400 lg:flex">
-              <Store className="h-4 w-4 text-gold-500 dark:text-gold-400 shrink-0" />
+              <Store className="h-4 w-4 text-pink-500 dark:text-pink-400 shrink-0" />
               <div>
-                <p className="text-[11px] font-semibold uppercase text-gold-500 dark:text-gold-400">
+                <p className="text-[11px] font-semibold uppercase text-pink-500 dark:text-pink-400">
                   En magasin
                 </p>
                 <p className="text-xs">Visitez-nous</p>
@@ -236,11 +236,11 @@ export default function Home() {
       </section>
 
       {/* Features / About */}
-      <section className="border-y border-gold-400/10 bg-white py-16 dark:bg-zinc-900">
+      <section className="border-y border-pink-400/10 bg-white py-16 dark:bg-zinc-900">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
-            <h2 className="text-2xl font-semibold tracking-tight text-gold-gradient">
-              Pourquoi BOUTIQUE KAMEGA ?
+            <h2 className="text-2xl font-semibold tracking-tight text-pink-gradient">
+              Pourquoi KYENIA SHOP ?
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">
               Nous sélectionnons des pièces modernes et intemporelles pour
@@ -251,9 +251,9 @@ export default function Home() {
             {features.map((f) => (
               <div
                 key={f.title}
-                className="rounded-2xl border border-gold-400/10 bg-zinc-50 p-5 transition-shadow hover:shadow-gold dark:bg-zinc-950"
+                className="rounded-2xl border border-pink-400/10 bg-zinc-50 p-5 transition-shadow hover:shadow-pink dark:bg-zinc-950"
               >
-                <f.icon className="h-5 w-5 text-gold-400" />
+                <f.icon className="h-5 w-5 text-pink-400" />
                 <h3 className="mt-5 font-semibold font-display">{f.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                   {f.text}
@@ -279,7 +279,7 @@ export default function Home() {
                 <Link
                   key={cat.id}
                   href={`/shop?category=${cat.slug}`}
-                  className="group relative overflow-hidden rounded-2xl border border-gold-400/10 bg-white transition-all hover:shadow-gold hover:border-gold-400/30 dark:bg-zinc-900"
+                  className="group relative overflow-hidden rounded-2xl border border-pink-400/10 bg-white transition-all hover:shadow-pink hover:border-pink-400/30 dark:bg-zinc-900"
                 >
                   {cat.image ? (
                     <div className="relative aspect-square">
@@ -297,7 +297,7 @@ export default function Home() {
                     </div>
                   ) : (
                     <div className="flex aspect-square flex-col items-center justify-center gap-2 p-4">
-                      <ShoppingBag className="h-8 w-8 text-gold-400/60" />
+                      <ShoppingBag className="h-8 w-8 text-pink-400/60" />
                       <p className="text-center text-sm font-semibold font-display">
                         {cat.name}
                       </p>
@@ -315,7 +315,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-gold-500">
+              <p className="text-sm font-semibold uppercase tracking-widest text-pink-500">
                 Sélection
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -336,66 +336,53 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Location Map */}
+      {/* Contact and locations */}
       <section className="border-t bg-zinc-50 py-16 dark:bg-zinc-900">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 text-center">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              <MapPin className="mr-2 inline-block h-6 w-6 text-gold-400" />
-              Nous trouver
-            </h2>
-            <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-              BOUTIQUE KAMEGA — Butembo, Nord-Kivu, République Démocratique du
-              Congo
-            </p>
-          </div>
-          <div className="overflow-hidden rounded-2xl border border-gold-400/10">
-            <iframe
-              title="BOUTIQUE KAMEGA - Butembo"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63834.03!2d29.27!3d0.14!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x176d6e4c0e0e4b3b%3A0x5c7a7a7a7a7a7a7a!2sButembo!5e0!3m2!1sfr!2scd!4v1"
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="mx-auto max-w-2xl rounded-3xl border border-pink-200/70 bg-white p-8 text-center shadow-pink dark:border-pink-900/50 dark:bg-zinc-950">
+            <MapPin className="mx-auto h-8 w-8 text-pink-500" />
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight">KYENIA SHOP, près de vous</h2>
+            <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">Nous accompagnons nos clients dans plusieurs pays. Contactez-nous pour les adresses, la disponibilité et les options de livraison de votre région.</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Button asChild><a href="https://wa.me/250792893751" target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" />WhatsApp</a></Button>
+              <Button variant="outline" asChild><a href="mailto:borakyenia1@gmail.com"><Mail className="mr-2 h-4 w-4" />Nous écrire</a></Button>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-gold-400/10 bg-zinc-950 py-12 text-white">
+      <footer className="border-t border-pink-400/10 bg-zinc-950 py-12 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {/* Brand */}
             <div className="sm:col-span-2 lg:col-span-1">
               <Image
-                src="/new-logo.png"
-                alt="BOUTIQUE KAMEGA"
+                src="/kyenia-mark.svg"
+                alt="KYENIA SHOP"
                 width={140}
                 height={140}
-                className="h-20 w-20 rounded-full border border-gold-400/30"
+                className="h-20 w-20 rounded-full border border-pink-400/30"
               />
-              <h3 className="mt-4 font-display text-lg font-semibold text-gold-400">
-                BOUTIQUE KAMEGA
+              <h3 className="mt-4 font-display text-lg font-semibold text-pink-400">
+                KYENIA SHOP
               </h3>
               <p className="mt-2 max-w-xs text-sm leading-6 text-zinc-400">
                 Habillement Mixte — Style, Élégance, Qualité. Vêtements,
-                chaussures et accessoires de qualité à Butembo.
+                chaussures et accessoires de qualité partout où vous êtes.
               </p>
             </div>
 
             {/* Boutique links */}
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-gold-400/80">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-pink-400/80">
                 Boutique
               </h3>
               <ul className="mt-4 space-y-3">
                 <li>
                   <Link
                     href="/shop"
-                    className="text-sm text-zinc-300 hover:text-gold-400 transition"
+                    className="text-sm text-zinc-300 hover:text-pink-400 transition"
                   >
                     Tous les produits
                   </Link>
@@ -404,7 +391,7 @@ export default function Home() {
                   <li key={cat.id}>
                     <Link
                       href={`/shop?category=${cat.slug}`}
-                      className="text-sm text-zinc-300 hover:text-gold-400 transition"
+                      className="text-sm text-zinc-300 hover:text-pink-400 transition"
                     >
                       {cat.name}
                     </Link>
@@ -415,7 +402,7 @@ export default function Home() {
 
             {/* Account links */}
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-gold-400/80">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-pink-400/80">
                 Mon compte
               </h3>
               <ul className="mt-4 space-y-3">
@@ -425,9 +412,9 @@ export default function Home() {
                       <li>
                         <Link
                           href="/admin"
-                          className="dark:hover:text-gold-500 flex flex-row gap-1"
+                          className="dark:hover:text-pink-500 flex flex-row gap-1"
                         >
-                          <LayoutDashboard className="mr-1 h-4 w-4 text-gold-500" />
+                          <LayoutDashboard className="mr-1 h-4 w-4 text-pink-500" />
                           Admin
                         </Link>
                       </li>
@@ -436,9 +423,9 @@ export default function Home() {
                       <li>
                         <Link
                           href="/customer"
-                          className="dark:hover:text-gold-500 flex flex-row gap-1"
+                          className="dark:hover:text-pink-500 flex flex-row gap-1"
                         >
-                          <User className="mr-1 h-4 w-4 text-gold-500 dark:hover:text-gold-500" />
+                          <User className="mr-1 h-4 w-4 text-pink-500 dark:hover:text-pink-500" />
                           {session.user.name?.split(" ")[0]}
                         </Link>
                       </li>
@@ -446,7 +433,7 @@ export default function Home() {
                     <li>
                       <Link
                         href="/customer"
-                        className="text-sm text-zinc-300 hover:text-gold-400 transition"
+                        className="text-sm text-zinc-300 hover:text-pink-400 transition"
                       >
                         Mes commandes
                       </Link>
@@ -454,7 +441,7 @@ export default function Home() {
                     <li>
                       <Link
                         href="/cart"
-                        className="text-sm text-zinc-300 hover:text-gold-400 transition"
+                        className="text-sm text-zinc-300 hover:text-pink-400 transition"
                       >
                         Panier
                       </Link>
@@ -464,7 +451,7 @@ export default function Home() {
                         variant="link"
                         size="sm"
                         onClick={() => signOut({ callbackUrl: "/" })}
-                        className="flex text-gold-500 dark:hover:text-gold-500"
+                        className="flex text-pink-500 dark:hover:text-pink-500"
                       >
                         <LogOut className="h-4 w-4" />
                         Se Deconnecter
@@ -476,7 +463,7 @@ export default function Home() {
                     <li>
                       <Link
                         href="/login"
-                        className="text-sm text-zinc-300 hover:text-gold-400 transition"
+                        className="text-sm text-zinc-300 hover:text-pink-400 transition"
                       >
                         Se connecter
                       </Link>
@@ -484,7 +471,7 @@ export default function Home() {
                     <li>
                       <Link
                         href="/register"
-                        className="text-sm text-zinc-300 hover:text-gold-400 transition"
+                        className="text-sm text-zinc-300 hover:text-pink-400 transition"
                       >
                         Créer un compte
                       </Link>
@@ -496,28 +483,28 @@ export default function Home() {
 
             {/* Contact */}
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-gold-400/80">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-pink-400/80">
                 Contact
               </h3>
               <ul className="mt-4 space-y-3">
                 <li className="text-sm text-zinc-400 flex flex-row gap-2">
-                  <Phone className="h-4 w-4 text-gold-400" />
-                  +243 978 638 104
+                  <Phone className="h-4 w-4 text-pink-400" />
+                  +250 792 893 751
                 </li>
                 <li className="text-sm text-zinc-400 flex flex-row gap-2">
-                  <MapPin className="h-4 w-4 text-gold-400" />
-                  Butembo, Nord-Kivu, RDC
+                  <MapPin className="h-4 w-4 text-pink-400" />
+                  Présence dans plusieurs pays
                 </li>
                 <li className="text-sm text-zinc-400 flex flex-row gap-2">
-                  <Mail className="h-4 w-4 text-gold-400" />{" "}
-                  kamega.boutique@gmail.com
+                  <Mail className="h-4 w-4 text-pink-400" />{" "}
+                  borakyenia1@gmail.com
                 </li>
                 <li>
                   <a
-                    href="https://wa.me/243978638104"
+                    href="https://wa.me/250792893751"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-gold-400 hover:text-gold-300 transition"
+                    className="inline-flex items-center gap-2 text-sm text-pink-400 hover:text-pink-300 transition"
                   >
                     <MessageCircle className="h-4 w-4" />
                     WhatsApp
@@ -525,24 +512,24 @@ export default function Home() {
                 </li>
                 <li>
                   <a
-                    href="https://wa.me/243978638104"
+                    href="https://wa.me/250792893751"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-gold-400 hover:text-gold-300 transition"
+                    className="inline-flex items-center gap-2 text-sm text-pink-400 hover:text-pink-300 transition"
                   >
                     <Facebook className="h-4 w-4" />
-                    Boutique Kamega
+                    KYENIA SHOP
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://wa.me/243978638104"
+                    href="https://wa.me/250792893751"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-gold-400 hover:text-gold-300 transition"
+                    className="inline-flex items-center gap-2 text-sm text-pink-400 hover:text-pink-300 transition"
                   >
                     <Instagram className="h-4 w-4" />
-                    Boutique Kamega
+                    KYENIA SHOP
                   </a>
                 </li>
               </ul>
@@ -551,7 +538,7 @@ export default function Home() {
 
           <div className="mt-10 border-t border-zinc-800 pt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-zinc-500">
-              &copy; {new Date().getFullYear()} BOUTIQUE KAMEGA. Tous droits
+              &copy; {new Date().getFullYear()} KYENIA SHOP. Tous droits
               réservés.
             </p>
             <p className="text-xs text-zinc-500">Propulsé par KIREGHA CORP</p>

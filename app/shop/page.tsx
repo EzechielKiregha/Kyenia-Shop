@@ -107,7 +107,7 @@ function ShopContent() {
               setCategoryId("");
               setCategorySlug("");
             }}
-            className={`rounded-full border px-3 py-1.5 text-sm transition ${!resolvedCategoryId ? "border-zinc-900 bg-gold-400 text-white dark:border-zinc-50 dark:bg-gold-400 dark:text-zinc-900" : "hover:border-zinc-400"}`}
+            className={`rounded-full border px-3 py-1.5 text-sm transition ${!resolvedCategoryId ? "border-zinc-900 bg-pink-600 text-white shadow-sm dark:border-pink-500 dark:bg-pink-500 dark:text-white" : "hover:border-zinc-400"}`}
           >
             Tous
           </button>
@@ -118,7 +118,7 @@ function ShopContent() {
                 setCategoryId(cat.id);
                 setCategorySlug("");
               }}
-              className={`rounded-full border px-3 py-1.5 text-sm transition ${resolvedCategoryId === cat.id ? "border-zinc-900 bg-gold-400 text-white dark:border-zinc-50 dark:bg-gold-400 dark:text-zinc-900" : "hover:border-zinc-400"}`}
+              className={`rounded-full border px-3 py-1.5 text-sm transition ${resolvedCategoryId === cat.id ? "border-zinc-900 bg-pink-600 text-white shadow-sm dark:border-pink-500 dark:bg-pink-500 dark:text-white" : "hover:border-zinc-400"}`}
             >
               {cat.name}
             </button>
@@ -131,14 +131,14 @@ function ShopContent() {
           <SelectTrigger className="mt-3 ">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="text-gold-600 dark:text-zinc-100">
-            <SelectItem value="newest" className="dark:hover:text-gold-500">
+          <SelectContent className="text-pink-600 dark:text-zinc-100">
+            <SelectItem value="newest" className="dark:hover:text-pink-500">
               Plus récents
             </SelectItem>
-            <SelectItem value="price_asc" className="dark:hover:text-gold-500">
+            <SelectItem value="price_asc" className="dark:hover:text-pink-500">
               Prix croissant
             </SelectItem>
-            <SelectItem value="price_desc" className="dark:hover:text-gold-500">
+            <SelectItem value="price_desc" className="dark:hover:text-pink-500">
               Prix décroissant
             </SelectItem>
           </SelectContent>
@@ -178,7 +178,7 @@ function ShopContent() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
           {/* Desktop filters */}
-          <aside className="hidden rounded-2xl border bg-white p-5 shadow-sm dark:bg-zinc-900 lg:block">
+          <aside className="hidden rounded-3xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/80 lg:block">
             <h2 className="font-semibold">Filtres</h2>
             <div className="mt-5">
               <FiltersContent />

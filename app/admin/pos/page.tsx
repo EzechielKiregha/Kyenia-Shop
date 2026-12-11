@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Image from "next/image";
 import {
   Minus,
   Plus,
@@ -172,9 +173,16 @@ export default function PosPage() {
               {items.map((item) => (
                 <div
                   key={item.productId}
-                  className="flex items-center justify-between gap-3 rounded-xl border p-3"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-200/70 bg-white/70 p-3 dark:border-zinc-800 dark:bg-zinc-900/60"
                 >
                   <div className="min-w-0 flex-1">
+                  {item.image ? (
+                    <div className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800">
+                      <Image src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
+                    </div>
+                  ) : (
+                    <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-pink-50 text-pink-400 dark:bg-pink-950/30"><Package className="size-5" /></div>
+                  )}
                     <p className="truncate text-sm font-medium">{item.name}</p>
                     <p className="text-xs text-zinc-500">
                       {money(item.price)} x {item.quantity}
@@ -346,7 +354,7 @@ export default function PosPage() {
                       });
                     }}
                     disabled={generateReceipt.isPending}
-                    className="shrink-0 inline-flex items-center gap-1 rounded-md border border-gold-400/50 px-2 py-1 text-[10px] font-medium text-gold-600 hover:bg-gold-50 dark:text-gold-400 dark:hover:bg-gold-950/20 transition-colors"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-md border border-pink-400/50 px-2 py-1 text-[10px] font-medium text-pink-600 hover:bg-pink-50 dark:text-pink-400 dark:hover:bg-pink-950/20 transition-colors"
                   >
                     {generateReceipt.isPending ? (
                       <Loader2 className="size-3 animate-spin" />
@@ -370,11 +378,11 @@ export default function PosPage() {
       className="-mx-4 -mt-6 sm:-mx-6 lg:-mx-8 flex flex-col"
       style={{ height: "calc(100vh - 4rem)" }}
     >
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden rounded-t-3xl border-x border-t border-white/80 bg-white/45 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/40">
         {/* ── Left: Product Catalog ──────────────────────────────── */}
         <div className="flex flex-1 flex-col overflow-hidden">
           {/* Header */}
-          <div className="border-b border-gold-400/15 bg-white px-4 py-4 dark:bg-zinc-950 sm:px-6">
+          <div className="border-b border-white/80 bg-white/80 px-4 py-4 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/80 sm:px-6">
             <div className="flex items-center gap-3">
               <h1 className="text-xl font-bold tracking-tight">Caisse</h1>
               <Badge variant="outline" className="hidden sm:inline-flex">
@@ -430,7 +438,7 @@ export default function PosPage() {
               {productsLoading ? (
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {Array.from({ length: 8 }).map((_, i) => (
-                    <Skeleton key={i} className="h-32 rounded-xl" />
+                    <Skeleton key={i} className="h-48 rounded-3xl" />
                   ))}
                 </div>
               ) : filteredProducts.length === 0 ? (
@@ -448,49 +456,40 @@ export default function PosPage() {
                     return (
                       <Card
                         key={product.id}
-                        className={`relative cursor-pointer select-none p-4 transition-all ${
+                        className={`group relative cursor-pointer select-none overflow-hidden p-0 transition-all duration-200 ${
                           outOfStock
                             ? "cursor-not-allowed opacity-50"
-                            : "hover:border-gold-400/40 hover:shadow-gold active:scale-[0.98]"
-                        } ${inCart ? "ring-2 ring-gold-400" : ""}`}
+                            : "hover:-translate-y-0.5 hover:border-pink-300 hover:shadow-lg hover:shadow-pink-500/[0.08] active:scale-[0.98]"
+                        } ${inCart ? "ring-2 ring-pink-500" : ""}`}
                         onClick={() => {
                           if (outOfStock) return;
                           addItem({
                             productId: product.id,
                             name: product.name,
                             price: product.price,
+                            image: product.images[0],
                           });
                         }}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate font-medium">
-                              {product.name}
-                            </p>
-                            <p className="mt-1 text-lg font-bold">
-                              {money(product.price)}
-                            </p>
-                          </div>
-                          {inCart && (
-                            <Badge className="shrink-0">
-                              {inCart.quantity}
-                            </Badge>
-                          )}
-                        </div>
-                        <div className="mt-3">
-                          {outOfStock ? (
-                            <Badge variant="destructive" className="text-xs">
-                              Rupture de stock
-                            </Badge>
-                          ) : product.stock <= 5 ? (
-                            <Badge variant="secondary" className="text-xs">
-                              {product.stock} en stock
-                            </Badge>
+                        <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+                          {product.images[0] ? (
+                            <Image src={product.images[0]} alt={product.name} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
                           ) : (
-                            <span className="text-xs text-zinc-400">
-                              {product.stock} en stock
-                            </span>
+                            <div className="grid h-full place-items-center text-pink-300 dark:text-pink-800"><Package className="size-10 stroke-[1.4]" /></div>
                           )}
+                          {inCart && <Badge className="absolute right-3 top-3 bg-pink-600 text-white">{inCart.quantity}×</Badge>}
+                          {outOfStock && <Badge variant="destructive" className="absolute left-3 top-3">Rupture</Badge>}
+                        </div>
+                        <div className="p-4">
+                          <p className="truncate font-medium">{product.name}</p>
+                          <p className="mt-1 text-lg font-bold text-pink-700 dark:text-pink-300">{money(product.price)}</p>
+                          <div className="mt-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+                            {product.stock <= 5 ? (
+                              <Badge variant="secondary" className="text-xs">{product.stock} en stock</Badge>
+                            ) : (
+                              <span className="text-xs text-zinc-400">{product.stock} en stock</span>
+                            )}
+                          </div>
                         </div>
                       </Card>
                     );
@@ -502,7 +501,7 @@ export default function PosPage() {
         </div>
 
         {/* ── Right: Cart (desktop) ────────────────────────────── */}
-        <aside className="hidden w-[400px] shrink-0 border-l border-gold-400/15 bg-white p-5 dark:bg-zinc-950 lg:flex lg:flex-col">
+        <aside className="hidden w-[400px] shrink-0 border-l border-white/80 bg-white/80 p-5 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/80 lg:flex lg:flex-col">
           {cartContent}
         </aside>
       </div>

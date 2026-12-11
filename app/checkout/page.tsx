@@ -33,7 +33,7 @@ const checkoutFormSchema = z.object({
 
 type CheckoutForm = z.infer<typeof checkoutFormSchema>;
 
-const SHOP_PHONE = "243978638104";
+const SHOP_PHONE = "250792893751";
 
 export default function CheckoutPage() {
   const { items, clearCart } = useCartStore();
@@ -118,7 +118,7 @@ export default function CheckoutPage() {
       )
       .join("\n");
 
-    const message = `Bonjour BOUTIQUE KAMEGA,\n\nJe confirme ma commande *${orderNumber}*.\n\n*Nom:* ${orderDetails.fullName}\n*Téléphone:* ${orderDetails.phone}\n*Adresse:* ${orderDetails.address}\n\n*Articles:*\n${itemsList}\n\n*Total: ${money(orderDetails.total)}*\n\nMerci !`;
+    const message = `Bonjour KYENIA SHOP,\n\nJe confirme ma commande *${orderNumber}*.\n\n*Nom:* ${orderDetails.fullName}\n*Téléphone:* ${orderDetails.phone}\n*Adresse:* ${orderDetails.address}\n\n*Articles:*\n${itemsList}\n\n*Total: ${money(orderDetails.total)}*\n\nMerci !`;
 
     return `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(message)}`;
   };
@@ -242,7 +242,7 @@ export default function CheckoutPage() {
                     id="phone"
                     type="tel"
                     {...register("phone")}
-                    placeholder="+243 978 638 104"
+                    placeholder="+250 792 893 751"
                   />
                   {errors.phone && (
                     <p className="text-xs text-red-500">
@@ -255,7 +255,7 @@ export default function CheckoutPage() {
                   <Input
                     id="address"
                     {...register("address")}
-                    placeholder="123 Rue Exemple, Butembo"
+                    placeholder="Adresse de livraison, ville, pays"
                   />
                   {errors.address && (
                     <p className="text-xs text-red-500">
@@ -303,7 +303,7 @@ export default function CheckoutPage() {
             <Button
               type="submit"
               form="checkout-form"
-              className="w-full bg-gold-400 text-zinc-900 hover:bg-gold-300"
+              className="w-full bg-pink-400 text-zinc-900 hover:bg-pink-300"
               size="lg"
               disabled={loading}
             >

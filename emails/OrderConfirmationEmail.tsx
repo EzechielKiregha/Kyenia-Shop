@@ -32,7 +32,7 @@ export const OrderConfirmationEmail = ({
   <Html>
     <Head />
     <Preview>
-      Commande {orderNumber} confirmee - BOUTIQUE KAMEGA
+      Commande {orderNumber} confirmee - KYENIA SHOP
     </Preview>
     <Body
       style={{
@@ -69,7 +69,7 @@ export const OrderConfirmationEmail = ({
               letterSpacing: "-0.5px",
             }}
           >
-            BOUTIQUE KAMEGA
+            KYENIA SHOP
           </Text>
           <Text style={{ fontSize: "13px", margin: 0, opacity: 0.7 }}>
             Confirmation de commande
@@ -177,7 +177,7 @@ export const OrderConfirmationEmail = ({
           }}
         >
           <Text style={{ margin: 0 }}>
-            Merci de faire confiance a BOUTIQUE KAMEGA.
+            Merci de faire confiance a KYENIA SHOP.
           </Text>
           <Text style={{ margin: "8px 0 0" }}>
             Cet email a ete envoye automatiquement. Merci de ne pas y repondre.

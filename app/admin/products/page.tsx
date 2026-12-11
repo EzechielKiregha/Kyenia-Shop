@@ -157,7 +157,7 @@ export default function ProductsPage() {
           if (!blobToken)
             throw new Error("NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN is missing.");
           const blob = await put(
-            `kamega/products/images/${Date.now()}-${f.name}`,
+            `kyenia/products/images/${Date.now()}-${f.name}`,
             f,
             {
               access: "public",
@@ -490,8 +490,8 @@ export default function ProductsPage() {
                         onClick={() => imageInputRef.current?.click()}
                         disabled={isUploading}
                         className={cn(
-                          "aspect-square rounded-lg border-2 border-dashed border-gold-400/60 flex flex-col items-center justify-center gap-1",
-                          "text-muted-foreground hover:border-gold-500 hover:bg-gold-50 dark:hover:bg-gold-950/20 transition-colors",
+                          "aspect-square rounded-lg border-2 border-dashed border-pink-400/60 flex flex-col items-center justify-center gap-1",
+                          "text-muted-foreground hover:border-pink-500 hover:bg-pink-50 dark:hover:bg-pink-950/20 transition-colors",
                           isUploading && "opacity-50 cursor-not-allowed",
                         )}
                       >

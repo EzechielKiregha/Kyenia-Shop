@@ -159,11 +159,11 @@ export default function AdminDashboardPage() {
                     className="flex flex-1 flex-col items-center gap-2"
                   >
                     <div
-                      className="relative w-full rounded-lg bg-gold-100/50 dark:bg-gold-950/20"
+                      className="relative w-full rounded-lg bg-pink-100/50 dark:bg-pink-950/20"
                       style={{ height: "100%" }}
                     >
                       <div
-                        className="absolute bottom-0 w-full rounded-lg bg-gold-400 transition-all dark:bg-gold-400"
+                        className="absolute bottom-0 w-full rounded-lg bg-pink-400 transition-all dark:bg-pink-400"
                         style={{
                           height: `${(day.amount / maxSaleAmount) * 100}%`,
                           minHeight: "4px",
@@ -203,9 +203,9 @@ export default function AdminDashboardPage() {
                         {count} ({pct}%)
                       </span>
                     </div>
-                    <div className="mt-2 h-3 rounded-full bg-gold-100/50 dark:bg-gold-950/20">
+                    <div className="mt-2 h-3 rounded-full bg-pink-100/50 dark:bg-pink-950/20">
                       <div
-                        className="h-3 rounded-full bg-gold-400 transition-all"
+                        className="h-3 rounded-full bg-pink-400 transition-all"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -220,7 +220,7 @@ export default function AdminDashboardPage() {
       {/* Recent tables row */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Recent orders */}
-        <Card className="rounded-2xl border p-0">
+        <Card className="rounded-3xl border-white/80 p-0 shadow-sm shadow-zinc-900/[0.04] dark:border-zinc-800">
           <div className="p-5 pb-0">
             <h2 className="text-lg font-semibold">Commandes recentes</h2>
           </div>
@@ -266,7 +266,7 @@ export default function AdminDashboardPage() {
         </Card>
 
         {/* Recent sales */}
-        <Card className="rounded-2xl border p-0">
+        <Card className="rounded-3xl border-white/80 p-0 shadow-sm shadow-zinc-900/[0.04] dark:border-zinc-800">
           <div className="p-5 pb-0">
             <h2 className="text-lg font-semibold">Ventes recentes</h2>
           </div>

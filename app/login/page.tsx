@@ -50,14 +50,14 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center bg-[#faf8fa] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-pink-100/70 via-[#faf8fa] to-white px-4 dark:from-pink-950/30 dark:via-zinc-950 dark:to-zinc-950">
+      <Card className="w-full max-w-md shadow-xl shadow-pink-950/[0.04]">
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 h-16 w-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/new-logo.png" alt="BOUTIQUE KAMEGA" className="h-full w-full rounded-full border border-gold-400/30 object-contain" />
+            <img src="/kyenia-mark.svg" alt="KYENIA SHOP" className="h-full w-full rounded-full border border-pink-400/30 object-contain" />
           </div>
-          <CardTitle className="text-2xl font-bold text-gold-gradient">BOUTIQUE KAMEGA</CardTitle>
+          <CardTitle className="text-2xl font-bold text-pink-gradient">KYENIA SHOP</CardTitle>
           <CardDescription>Connectez-vous a votre compte</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>

@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Image from "next/image";
 import { ShoppingBag } from "lucide-react";
 import { prisma } from "@/lib/prisma";
@@ -6,6 +8,27 @@ import { PublicHeader } from "@/components/public-header";
 import { money } from "@/lib/numbers";
 import { Badge } from "@/components/ui/badge";
 import { AddToCartButton } from "./add-to-cart-button";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await prisma.product.findUnique({ where: { slug }, select: { name: true, description: true, images: true, slug: true } });
+  if (!product) return { title: "Produit introuvable | KYENIA SHOP" };
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
+  const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
+  const origin = process.env.NEXT_PUBLIC_SITE_URL ?? (host ? protocol + "://" + host : "http://localhost:3000");
+  const productUrl = new URL("/shop/" + product.slug, origin).toString();
+  const image = product.images[0] ? new URL(product.images[0], origin).toString() : undefined;
+  const description = product.description.slice(0, 300);
+  return {
+    title: product.name + " | KYENIA SHOP",
+    description,
+    alternates: { canonical: productUrl },
+    openGraph: { type: "website", siteName: "KYENIA SHOP", title: product.name, description, url: productUrl, images: image ? [{ url: image, alt: product.name }] : [] },
+    twitter: { card: image ? "summary_large_image" : "summary", title: product.name, description, images: image ? [image] : [] },
+    other: image ? { "product:product_image": image } : undefined,
+  };
+}
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -25,7 +48,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       <PublicHeader />
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:px-8">
         {/* Image */}
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-gold-400/15 bg-zinc-100 shadow-gold dark:bg-zinc-800">
+        <div className="relative aspect-square overflow-hidden rounded-2xl border border-pink-400/15 bg-zinc-100 shadow-pink dark:bg-zinc-800">
           {product.images[0] ? (
             <Image
               src={product.images[0]}
@@ -37,20 +60,20 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             />
           ) : (
             <div className="flex h-full items-center justify-center">
-              <ShoppingBag className="h-24 w-24 text-gold-400/30" />
+              <ShoppingBag className="h-24 w-24 text-pink-400/30" />
             </div>
           )}
         </div>
 
         {/* Details */}
         <div className="flex flex-col justify-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-gold-500 dark:text-gold-400">
+          <p className="text-sm font-semibold uppercase tracking-widest text-pink-500 dark:text-pink-400">
             {product.category.name}
           </p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
             {product.name}
           </h1>
-          <p className="mt-5 text-3xl font-bold text-gold-600 dark:text-gold-400">{money(price)}</p>
+          <p className="mt-5 text-3xl font-bold text-pink-600 dark:text-pink-400">{money(price)}</p>
           <p className="mt-5 max-w-xl leading-7 text-zinc-600 dark:text-zinc-400">
             {product.description}
           </p>
