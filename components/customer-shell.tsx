@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { LayoutDashboard, ShoppingBag, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PublicHeader } from "@/components/public-header";
@@ -15,19 +14,14 @@ const links = [
 
 export function CustomerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { data: session } = useSession();
 
   return (
     <div className="min-h-screen bg-[#faf8fa] dark:bg-zinc-950">
       <PublicHeader />
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 rounded-3xl border border-white/80 bg-white/80 p-6 shadow-sm shadow-zinc-900/[0.03] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/70">
-          <h1 className="text-2xl font-bold">
-            Bonjour, {session?.user?.name?.split(" ")[0]}
-          </h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Gérez votre compte et vos commandes
-          </p>
+        <div className="mb-5 rounded-3xl border border-white/80 bg-white/75 px-5 py-4 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/65">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-pink-600 dark:text-pink-400">Mon espace KYENIA</p>
+          <h1 className="mt-1 text-xl font-bold tracking-tight">{links.find((link) => link.href === pathname)?.label ?? "Mon compte"}</h1>
         </div>
         <div className="flex flex-col gap-5 lg:flex-row">
           <nav className="flex gap-1 overflow-x-auto rounded-2xl border border-white/80 bg-white/75 p-1.5 shadow-sm backdrop-blur-xl lg:w-52 lg:shrink-0 lg:flex-col lg:self-start dark:border-zinc-800 dark:bg-zinc-900/75">

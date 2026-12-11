@@ -103,7 +103,7 @@ export default function PosPage() {
 
   // ─── Totals ─────────────────────────────────────────────────────
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-  const total = Math.max(subtotal - discount, 0);
+  const total = Math.max(Math.round((subtotal - discount) * 100) / 100, 0);
   const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
 
   // ─── Complete sale ──────────────────────────────────────────────
@@ -173,9 +173,8 @@ export default function PosPage() {
               {items.map((item) => (
                 <div
                   key={item.productId}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-200/70 bg-white/70 p-3 dark:border-zinc-800 dark:bg-zinc-900/60"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-pink-200 bg-pink-50/70 p-3 shadow-sm shadow-pink-900/[0.03] dark:border-pink-900/60 dark:bg-pink-950/20"
                 >
-                  <div className="min-w-0 flex-1">
                   {item.image ? (
                     <div className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800">
                       <Image src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
@@ -183,6 +182,7 @@ export default function PosPage() {
                   ) : (
                     <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-pink-50 text-pink-400 dark:bg-pink-950/30"><Package className="size-5" /></div>
                   )}
+                  <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{item.name}</p>
                     <p className="text-xs text-zinc-500">
                       {money(item.price)} x {item.quantity}
@@ -234,9 +234,11 @@ export default function PosPage() {
               <Input
                 type="number"
                 min={0}
-                placeholder="0"
+                step="0.01"
+                inputMode="decimal"
+                placeholder="0.00"
                 value={discount || ""}
-                onChange={(e) => setDiscount(Number(e.target.value))}
+                onChange={(e) => setDiscount(e.target.value === "" ? 0 : Number(e.target.value))}
               />
             </div>
 
@@ -436,7 +438,7 @@ export default function PosPage() {
           <ScrollArea className="flex-1">
             <div className="p-4 sm:p-6">
               {productsLoading ? (
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
                   {Array.from({ length: 8 }).map((_, i) => (
                     <Skeleton key={i} className="h-48 rounded-3xl" />
                   ))}
@@ -447,7 +449,7 @@ export default function PosPage() {
                   <p className="text-sm">Aucun produit trouvé</p>
                 </div>
               ) : (
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
                   {filteredProducts.map((product) => {
                     const outOfStock = product.stock <= 0;
                     const inCart = items.find(
@@ -460,7 +462,7 @@ export default function PosPage() {
                           outOfStock
                             ? "cursor-not-allowed opacity-50"
                             : "hover:-translate-y-0.5 hover:border-pink-300 hover:shadow-lg hover:shadow-pink-500/[0.08] active:scale-[0.98]"
-                        } ${inCart ? "ring-2 ring-pink-500" : ""}`}
+                        } ${inCart ? "ring-2 ring-pink-600 border-pink-500 bg-pink-50 shadow-lg shadow-pink-500/10 dark:bg-pink-950/40" : ""}`}
                         onClick={() => {
                           if (outOfStock) return;
                           addItem({
@@ -523,7 +525,7 @@ export default function PosPage() {
               {itemCount === 0 && <span>Panier</span>}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="h-[85vh] rounded-t-2xl p-5">
+          <SheetContent side="bottom" className="h-[90dvh] rounded-t-3xl p-5 pb-[env(safe-area-inset-bottom)]">
             <SheetHeader className="sr-only">
               <SheetTitle>Panier</SheetTitle>
             </SheetHeader>

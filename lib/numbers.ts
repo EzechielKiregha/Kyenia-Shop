@@ -2,7 +2,7 @@ export function money(value: unknown): string {
   const num = Number(value);
   return new Intl.NumberFormat("fr-FR", {
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
   }).format(num) + " $";
 }
 

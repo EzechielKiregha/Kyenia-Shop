@@ -29,7 +29,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   doc.setFontSize(22);
   doc.setFont("helvetica", "bold");
   doc.setTextColor(212, 175, 55);
-  doc.text("KYENIA SHOP", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.text("KYENIA SPORTS SHOP", PAGE_WIDTH / 2, y, { align: "center" });
   y += 8;
 
   doc.setFontSize(10);
@@ -134,9 +134,9 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   y += 6;
   doc.setFontSize(8);
   doc.setTextColor(120, 120, 120);
-  doc.text("KYENIA SHOP — Habillement Mixte", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.text("KYENIA SPORTS SHOP — Habillement Mixte", PAGE_WIDTH / 2, y, { align: "center" });
   y += 5;
-  doc.text("KYENIA SHOP  |  +250 792 893 751", PAGE_WIDTH / 2, y, { align: "center" });
+  doc.text("KYENIA SPORTS SHOP  |  +250 792 893 751", PAGE_WIDTH / 2, y, { align: "center" });
   y += 8;
   doc.setDrawColor(212, 175, 55);
   doc.line(MARGIN + 20, y, PAGE_WIDTH - MARGIN - 20, y);

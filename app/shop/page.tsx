@@ -41,7 +41,7 @@ function ShopSkeleton() {
       <PublicHeader />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <Skeleton className="h-12 w-48 rounded-xl" />
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="space-y-3">
               <Skeleton className="aspect-square w-full rounded-2xl" />
@@ -86,7 +86,7 @@ function ShopContent() {
       }),
   });
 
-  const products: Product[] = data?.data || [];
+  const products: Product[] = (data?.data || []).filter((product) => /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test((product.category?.name ?? "") + " " + (product.category?.slug ?? "")));
 
   const clearFilters = () => {
     setSearch("");
@@ -111,7 +111,7 @@ function ShopContent() {
           >
             Tous
           </button>
-          {categories.map((cat) => (
+          {sportsCategories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => {
@@ -213,7 +213,7 @@ function ShopContent() {
 
             {/* Product grid */}
             {isLoading ? (
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div key={i} className="space-y-3">
                     <Skeleton className="aspect-square w-full rounded-2xl" />
@@ -240,7 +240,7 @@ function ShopContent() {
                 )}
               </div>
             ) : (
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

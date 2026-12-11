@@ -55,9 +55,9 @@ function LoginContent() {
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 h-16 w-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/kyenia-mark.svg" alt="KYENIA SHOP" className="h-full w-full rounded-full border border-pink-400/30 object-contain" />
+            <img src="/kyenia-mark.svg" alt="KYENIA SPORTS SHOP" className="h-full w-full rounded-full border border-pink-400/30 object-contain" />
           </div>
-          <CardTitle className="text-2xl font-bold text-pink-gradient">KYENIA SHOP</CardTitle>
+          <CardTitle className="text-2xl font-bold text-pink-gradient">KYENIA SPORTS SHOP</CardTitle>
           <CardDescription>Connectez-vous a votre compte</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>

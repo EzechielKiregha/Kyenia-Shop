@@ -84,10 +84,10 @@ export default function RegisterPage() {
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 h-16 w-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/kyenia-mark.svg" alt="KYENIA SHOP" className="h-full w-full rounded-full border border-pink-400/30 object-contain" />
+            <img src="/kyenia-mark.svg" alt="KYENIA SPORTS SHOP" className="h-full w-full rounded-full border border-pink-400/30 object-contain" />
           </div>
           <CardTitle className="text-2xl font-bold text-pink-gradient">Créer un compte</CardTitle>
-          <CardDescription>Rejoignez KYENIA SHOP</CardDescription>
+          <CardDescription>Rejoignez KYENIA SPORTS SHOP</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">

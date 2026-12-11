@@ -44,7 +44,7 @@ export async function POST(request: Request) {
         subtotal += Number(product.price) * item.quantity;
       }
 
-      const total = Math.max(subtotal - payload.discount, 0);
+      const total = Math.max(Math.round((subtotal - payload.discount) * 100) / 100, 0);
       const created = await tx.sale.create({
         data: {
           saleNumber: nextBusinessNumber("VTE"),

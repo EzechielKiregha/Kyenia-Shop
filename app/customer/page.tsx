@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
-import { ShoppingBag, DollarSign, Clock } from "lucide-react";
+import { ArrowRight, ShoppingBag, DollarSign, Clock, Trophy } from "lucide-react";
 import { StatCard } from "@/components/stat-card";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getOrders } from "@/services/orders";
@@ -46,6 +48,14 @@ export default function CustomerDashboard() {
 
   return (
     <div className="space-y-6">
+      <section className="relative overflow-hidden rounded-3xl bg-zinc-950 p-6 text-white shadow-xl shadow-pink-950/10 sm:p-8">
+        <div className="absolute -right-8 -top-10 size-48 rounded-full bg-pink-600/20 blur-3xl" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div><p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-pink-300"><Trophy className="size-4" /> Espace supporter</p><h2 className="mt-3 text-2xl font-bold sm:text-3xl">Votre activité KYENIA</h2><p className="mt-2 max-w-lg text-sm leading-6 text-zinc-300">Retrouvez vos commandes et suivez leur avancement depuis un seul endroit.</p></div>
+          <Button asChild className="w-fit shrink-0 bg-pink-500 text-white hover:bg-pink-400"><Link href="/shop">Voir la boutique <ArrowRight className="size-4" /></Link></Button>
+        </div>
+      </section>
+
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard title="Total commandes" value={String(orders.length)} icon={ShoppingBag} />
         <StatCard title="Total dépensé" value={money(totalSpent)} icon={DollarSign} />
@@ -53,8 +63,8 @@ export default function CustomerDashboard() {
       </div>
 
       <Card>
-        <div className="border-b p-5">
-          <h2 className="font-semibold">Dernières commandes</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-zinc-100 px-5 py-4 dark:border-zinc-800">
+          <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-pink-600 dark:text-pink-400">Récemment</p><h2 className="mt-1 font-semibold">Dernières commandes</h2></div><Button asChild variant="ghost" size="sm"><Link href="/customer/orders">Tout voir <ArrowRight className="size-4" /></Link></Button>
         </div>
         {orders.length === 0 ? (
           <div className="p-8 text-center text-sm text-zinc-500">Aucune commande pour le moment.</div>

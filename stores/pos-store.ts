@@ -44,6 +44,6 @@ export const usePosStore = create<PosState>((set) => ({
         item.productId === productId ? { ...item, quantity: Math.max(quantity, 1) } : item
       )
     })),
-  setDiscount: (discount) => set({ discount: Math.max(discount, 0) }),
+  setDiscount: (discount) => set({ discount: Number.isFinite(discount) ? Math.max(Math.round(discount * 100) / 100, 0) : 0 }),
   clearSale: () => set({ items: [], discount: 0 })
 }));

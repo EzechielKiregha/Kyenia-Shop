@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
-import { ShoppingBag } from "lucide-react";
+import { MessageCircle, ShoppingBag } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import { PublicHeader } from "@/components/public-header";
 import { money } from "@/lib/numbers";
@@ -12,7 +13,7 @@ import { AddToCartButton } from "./add-to-cart-button";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = await prisma.product.findUnique({ where: { slug }, select: { name: true, description: true, images: true, slug: true } });
-  if (!product) return { title: "Produit introuvable | KYENIA SHOP" };
+  if (!product) return { title: "Produit introuvable | KYENIA SPORTS SHOP" };
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
@@ -21,10 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const image = product.images[0] ? new URL(product.images[0], origin).toString() : undefined;
   const description = product.description.slice(0, 300);
   return {
-    title: product.name + " | KYENIA SHOP",
+    title: product.name + " | KYENIA SPORTS SHOP",
     description,
     alternates: { canonical: productUrl },
-    openGraph: { type: "website", siteName: "KYENIA SHOP", title: product.name, description, url: productUrl, images: image ? [{ url: image, alt: product.name }] : [] },
+    openGraph: { type: "website", siteName: "KYENIA SPORTS SHOP", title: product.name, description, url: productUrl, images: image ? [{ url: image, alt: product.name }] : [] },
     twitter: { card: image ? "summary_large_image" : "summary", title: product.name, description, images: image ? [image] : [] },
     other: image ? { "product:product_image": image } : undefined,
   };
@@ -42,6 +43,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   const price = Number(product.price);
   const outOfStock = product.stock <= 0;
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
+  const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
+  const origin = process.env.NEXT_PUBLIC_SITE_URL ?? (host ? protocol + "://" + host : "http://localhost:3000");
+  const productUrl = new URL("/shop/" + product.slug, origin).toString();
+  const shareHref = "https://wa.me/?text=" + encodeURIComponent(product.name + " — " + money(price) + "\n" + product.description + "\n" + productUrl);
 
   return (
     <main>
@@ -106,6 +113,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               stock: product.stock,
             }}
           />
+          <Button asChild variant="outline" size="lg" className="mt-3 w-fit">
+            <a href={shareHref} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="mr-2 size-4" />Partager sur WhatsApp
+            </a>
+          </Button>
         </div>
       </section>
     </main>

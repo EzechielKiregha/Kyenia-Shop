@@ -37,14 +37,14 @@ export function PublicHeader() {
         <Link href="/" className="shrink-0 flex items-center gap-2">
           <Image
             src="/kyenia-mark.svg"
-            alt="KYENIA SHOP"
+            alt="KYENIA SPORTS SHOP"
             width={48}
             height={48}
             className="h-11 w-11 rounded-full border border-pink-400/30"
             priority
           />
           <span className="hidden sm:block font-display text-lg font-semibold text-pink-gradient">
-            KYENIA SHOP
+            KYENIA SPORTS SHOP
           </span>
         </Link>
 
@@ -131,7 +131,7 @@ export function PublicHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[min(88vw,22rem)] rounded-l-3xl border-l border-pink-100 bg-white/95 p-6 backdrop-blur-2xl dark:border-zinc-800 dark:bg-zinc-950/95">
               <SheetTitle className="text-lg font-bold text-pink-gradient">
-                KYENIA SHOP
+                KYENIA SPORTS SHOP
               </SheetTitle>
               <nav className="mt-6 flex flex-col gap-4">
                 {navLinks.map((link) => (

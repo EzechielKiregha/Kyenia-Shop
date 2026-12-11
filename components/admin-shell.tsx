@@ -49,14 +49,14 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         <Link href="/" className="shrink-0 flex items-center gap-2">
           <Image
             src="/kyenia-mark.svg"
-            alt="KYENIA SHOP"
+            alt="KYENIA SPORTS SHOP"
             width={44}
             height={44}
             className="h-10 w-10 rounded-full border border-pink-400/30"
             priority
           />
           <span className="font-display text-sm font-semibold text-pink-gradient">
-            KYENIA SHOP
+            KYENIA SPORTS SHOP
           </span>
         </Link>
         <span className="rounded-full bg-pink-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-pink-500 dark:text-pink-400">
@@ -153,7 +153,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </SheetTrigger>
           </Sheet>
           <span className="text-lg font-bold font-display text-pink-gradient">
-            KYENIA SHOP
+            KYENIA SPORTS SHOP
           </span>
         </header>
         <main className="flex-1 overflow-y-auto">

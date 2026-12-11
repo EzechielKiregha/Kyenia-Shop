@@ -155,7 +155,7 @@ async function main() {
     where: { phone: "+250 792 893 751" },
     update: { password: adminPassword },
     create: {
-      name: "Administrateur KYENIA SHOP",
+      name: "Administrateur KYENIA SPORTS SHOP",
       phone: "+250 792 893 751",
       email: "admin@kyeniashop.com",
       password: adminPassword,

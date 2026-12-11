@@ -118,7 +118,7 @@ export default function CheckoutPage() {
       )
       .join("\n");
 
-    const message = `Bonjour KYENIA SHOP,\n\nJe confirme ma commande *${orderNumber}*.\n\n*Nom:* ${orderDetails.fullName}\n*Téléphone:* ${orderDetails.phone}\n*Adresse:* ${orderDetails.address}\n\n*Articles:*\n${itemsList}\n\n*Total: ${money(orderDetails.total)}*\n\nMerci !`;
+    const message = `Bonjour KYENIA SPORTS SHOP,\n\nJe confirme ma commande *${orderNumber}*.\n\n*Nom:* ${orderDetails.fullName}\n*Téléphone:* ${orderDetails.phone}\n*Adresse:* ${orderDetails.address}\n\n*Articles:*\n${itemsList}\n\n*Total: ${money(orderDetails.total)}*\n\nMerci !`;
 
     return `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(message)}`;
   };

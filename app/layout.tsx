@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     apple: "/kyenia-mark.svg",
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "KYENIA SHOP",
+  title: "KYENIA SPORTS SHOP",
   description:
-    "KYENIA SHOP — Mode et accessoires, avec une expérience de commande simple sur WhatsApp.",
+    "KYENIA SPORTS SHOP — Vareuses, équipements et accessoires de sport pour enfants et adultes, avec une commande simple sur WhatsApp.",
   keywords: ["shop", "business"],
 };
 
