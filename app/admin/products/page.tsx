@@ -326,13 +326,13 @@ export default function ProductsPage() {
           if (!open) setEditing(null);
         }}
       >
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+        <DialogContent className="w-[95vw] max-h-[90dvh] max-w-lg overflow-x-hidden overflow-y-auto p-4 sm:w-full sm:p-6">
           <DialogHeader>
             <DialogTitle>
               {editing ? "Modifier le produit" : "Ajouter un produit"}
             </DialogTitle>
           </DialogHeader>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="min-w-0 space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">Nom</Label>
               <Input id="name" {...form.register("name")} />
@@ -512,8 +512,9 @@ export default function ProductsPage() {
                   />
                 </TabsContent>
                 <TabsContent value="url" className="mt-3">
-                  <div className="flex gap-2">
+                  <div className="flex min-w-0 gap-2">
                     <Input
+                      className="min-w-0 flex-1"
                       placeholder="https://example.com/image.jpg"
                       value={urlInput}
                       onChange={(e) => setUrlInput(e.target.value)}
@@ -536,18 +537,18 @@ export default function ProductsPage() {
                   </div>
                   {imageFiles.filter((f) => typeof f === "string").length >
                     0 && (
-                    <div className="mt-2 space-y-1">
+                    <div className="mt-2 w-full min-w-0 max-w-full space-y-1 overflow-hidden">
                       {imageFiles.map((f, i) =>
                         typeof f === "string" ? (
                           <div
                             key={i}
-                            className="flex items-center gap-2 text-xs text-zinc-500"
+                            className="flex min-w-0 max-w-full items-center gap-2 overflow-hidden text-xs text-zinc-500"
                           >
-                            <span className="truncate flex-1">{f}</span>
+                            <span title={f} className="min-w-0 flex-1 truncate">{f}</span>
                             <button
                               type="button"
                               onClick={() => handleRemoveImage(i)}
-                              className="text-red-500 hover:text-red-700"
+                              className="shrink-0 text-red-500 hover:text-red-700"
                             >
                               <X className="size-3" />
                             </button>
