@@ -182,8 +182,8 @@ export default function PosPage() {
                   ) : (
                     <div className="grid size-14 shrink-0 place-items-center rounded-xl bg-pink-50 text-pink-400 dark:bg-pink-950/30"><Package className="size-5" /></div>
                   )}
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium">{item.name}</p>
+                  <div className="min-w-0 w-0 flex-1 overflow-hidden">
+                    <p title={item.name} className="block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium">{item.name}</p>
                     <p className="text-xs text-zinc-500">
                       {money(item.price)} x {item.quantity}
                     </p>
@@ -191,7 +191,7 @@ export default function PosPage() {
                       {money(item.price * item.quantity)}
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       onClick={() =>
                         updateQuantity(item.productId, item.quantity - 1)
