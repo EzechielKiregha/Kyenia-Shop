@@ -70,9 +70,11 @@ function ShopContent() {
     queryFn: getCategories,
   });
 
-  // Resolve category slug to id
+  const sportsCategories = categories.filter((category) => /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test(category.name + " " + category.slug));
+
+  // Resolve sport category slug to id
   const resolvedCategoryId = categorySlug
-    ? categories.find((c) => c.slug === categorySlug)?.id || categoryId
+    ? sportsCategories.find((category) => category.slug === categorySlug)?.id || categoryId
     : categoryId;
 
   const { data, isLoading } = useQuery({
