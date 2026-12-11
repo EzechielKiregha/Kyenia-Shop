@@ -5,7 +5,11 @@ const categories = [
   { name: "Robes", slug: "robes" },
   { name: "Vestes", slug: "vestes" },
   { name: "Chaussures", slug: "chaussures" },
-  { name: "Accessoires", slug: "accessoires" }
+  { name: "Accessoires", slug: "accessoires" },
+  { name: "Vareuses — Enfants", slug: "vareuses-enfants" },
+  { name: "Vareuses — Hommes", slug: "vareuses-hommes" },
+  { name: "Vareuses — Femmes", slug: "vareuses-femmes" },
+  { name: "Accessoires de sport", slug: "accessoires-sport" }
 ];
 
 const products = [
@@ -52,6 +56,94 @@ const products = [
     stock: 23,
     sku: "ACC-031",
     categorySlug: "accessoires"
+  },
+  {
+    name: "Vareuse junior rouge",
+    slug: "vareuse-junior-rouge",
+    description: "Maillot de football pour enfant, léger et respirant, avec une coupe confortable pour jouer et encourager son équipe.",
+    price: 28,
+    costPrice: 16,
+    images: ["https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=900&q=85"],
+    stock: 18,
+    sku: "JEN-001",
+    categorySlug: "vareuses-enfants"
+  },
+  {
+    name: "Vareuse junior bleue",
+    slug: "vareuse-junior-bleue",
+    description: "Maillot junior bleu à séchage rapide, pensé pour les entraînements, les matchs et les supporters en herbe.",
+    price: 30,
+    costPrice: 17,
+    images: ["https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85"],
+    stock: 14,
+    sku: "JEN-002",
+    categorySlug: "vareuses-enfants"
+  },
+  {
+    name: "Vareuse homme noire",
+    slug: "vareuse-homme-noire",
+    description: "Maillot de football pour homme, tissu respirant et coupe sportive adaptée au terrain comme aux sorties décontractées.",
+    price: 38,
+    costPrice: 23,
+    images: ["https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=85"],
+    stock: 16,
+    sku: "JHO-001",
+    categorySlug: "vareuses-hommes"
+  },
+  {
+    name: "Vareuse homme blanche",
+    slug: "vareuse-homme-blanche",
+    description: "Maillot blanc pour homme avec une matière légère et confortable pour l'entraînement et les jours de match.",
+    price: 40,
+    costPrice: 24,
+    images: ["https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"],
+    stock: 12,
+    sku: "JHO-002",
+    categorySlug: "vareuses-hommes"
+  },
+  {
+    name: "Vareuse femme rose",
+    slug: "vareuse-femme-rose",
+    description: "Maillot de football pour femme, coupe confortable et tissu respirant pour jouer ou soutenir son équipe.",
+    price: 36,
+    costPrice: 21,
+    images: ["https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=900&q=85"],
+    stock: 13,
+    sku: "JFE-001",
+    categorySlug: "vareuses-femmes"
+  },
+  {
+    name: "Vareuse femme bleue",
+    slug: "vareuse-femme-bleue",
+    description: "Maillot bleu pour femme, léger et agréable à porter lors des entraînements et des rencontres sportives.",
+    price: 38,
+    costPrice: 22,
+    images: ["https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85"],
+    stock: 11,
+    sku: "JFE-002",
+    categorySlug: "vareuses-femmes"
+  },
+  {
+    name: "Chaussettes de football antidérapantes",
+    slug: "chaussettes-football-antiderapantes",
+    description: "Chaussettes sportives montantes avec maintien confortable pour les séances de football et les matchs.",
+    price: 12,
+    costPrice: 6,
+    images: ["https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=85"],
+    stock: 30,
+    sku: "ASP-001",
+    categorySlug: "accessoires-sport"
+  },
+  {
+    name: "Protège-tibias de football",
+    slug: "protege-tibias-football",
+    description: "Protège-tibias légers pour le football, conçus pour rester bien en place et protéger pendant le jeu.",
+    price: 15,
+    costPrice: 8,
+    images: ["https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"],
+    stock: 24,
+    sku: "ASP-002",
+    categorySlug: "accessoires-sport"
   }
 ];
 
@@ -60,11 +152,11 @@ async function main() {
   const adminPassword = await hash("admin123", 12);
 
   await prisma.user.upsert({
-    where: { phone: "+200000000000" },
+    where: { phone: "+250 792 893 751" },
     update: { password: adminPassword },
     create: {
       name: "Administrateur KYENIA SHOP",
-      phone: "+200000000000",
+      phone: "+250 792 893 751",
       email: "admin@kyeniashop.com",
       password: adminPassword,
       role: "ADMIN"
