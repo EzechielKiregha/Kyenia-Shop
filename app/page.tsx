@@ -83,7 +83,7 @@ export default function Home() {
             </div>
           </div>
           <div className="relative min-h-[300px] overflow-hidden sm:min-h-[420px] lg:min-h-full">
-            <Image src={heroImage} alt={featured?.name ?? "Équipement et football"} fill priority sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
+            <Image key={heroImage} src={heroImage} alt={featured?.name ?? "Équipement et football"} fill priority sizes="(max-width: 1024px) 100vw, 55vw" className="animate-featured-image object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/10 to-transparent lg:bg-gradient-to-l lg:from-zinc-950/50 lg:via-transparent lg:to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
               <div className="min-w-0 flex-1 rounded-2xl border border-white/15 bg-zinc-950/45 px-4 py-3 text-white shadow-xl backdrop-blur-md sm:px-5 sm:py-4">
