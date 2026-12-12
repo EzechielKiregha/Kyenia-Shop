@@ -25,14 +25,14 @@ export default function Home() {
   const categories: Category[] = categoriesData ?? [];
   const sportsCategories = categories.filter((category) => /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test(category.name + " " + category.slug));
   const homeCategories = sportsCategories.length ? sportsCategories : [
-    { id: "kids", name: "Vareuses — Enfants", slug: "vareuses-enfants", image: null },
-    { id: "men", name: "Vareuses — Hommes", slug: "vareuses-hommes", image: null },
-    { id: "women", name: "Vareuses — Femmes", slug: "vareuses-femmes", image: null },
+    { id: "kids", name: "Maillot — Enfants", slug: "maillot-enfants", image: null },
+    { id: "men", name: "Maillot — Hommes", slug: "maillot-hommes", image: null },
+    { id: "women", name: "Maillot — Femmes", slug: "maillot-femmes", image: null },
     { id: "gear", name: "Accessoires de sport", slug: "accessoires-sport", image: null },
   ];
   const sportsProducts = products.filter((product) => /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test((product.category?.name ?? "") + " " + (product.category?.slug ?? "")));
   const featured = sportsProducts[0];
-  const heroImage = featured?.images?.[0] ?? "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1400&q=90";
+  const heroImage = featured?.images?.[0] ?? "https://i.pinimg.com/736x/8f/fc/32/8ffc32a7a7cf492703d3356c41854a74.jpg";
 
   return (
     <main className="min-h-screen bg-[#faf8fa] dark:bg-zinc-950">
@@ -51,7 +51,7 @@ export default function Home() {
               Joue avec <span className="text-pink-400">style.</span><br />Va plus loin.
             </h1>
             <p className="mt-5 max-w-md text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">
-              Des vareuses aux accessoires d’entraînement, trouve l’équipement pour vibrer, bouger et représenter ton équipe.
+              Des maillot aux accessoires d’entraînement, trouve l’équipement pour vibrer, bouger et représenter ton équipe.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="h-12 px-6">
@@ -70,9 +70,9 @@ export default function Home() {
             <Image src={heroImage} alt={featured?.name ?? "Équipement et football"} fill priority sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/10 to-transparent lg:bg-gradient-to-l lg:from-zinc-950/50 lg:via-transparent lg:to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
-              <div>
+              <div className="min-w-0 flex-1 rounded-2xl border border-white/15 bg-zinc-950/45 px-4 py-3 text-white shadow-xl backdrop-blur-md sm:px-5 sm:py-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-pink-300">Équipe-toi pour le match</p>
-                <p className="mt-1 text-xl font-bold sm:text-2xl">{featured?.name ?? "La saison commence ici"}</p>
+                <p className="mt-1 break-words text-xl font-bold sm:text-2xl">{featured?.name ?? "La saison commence ici"}</p>
               </div>
               <Link href={featured ? "/shop/" + featured.slug : "/shop"} aria-label="Voir la sélection" className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-zinc-950 transition hover:scale-105 hover:bg-pink-100"><ArrowRight className="size-5" /></Link>
             </div>

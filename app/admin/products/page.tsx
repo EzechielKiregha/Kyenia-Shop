@@ -57,6 +57,7 @@ export default function ProductsPage() {
   const [isUploading, setIsUploading] = useState(false);
   const [urlInput, setUrlInput] = useState("");
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const slugManuallyEdited = useRef(false);
 
   const { data: productsData, isLoading } = useProducts({
     search: search || undefined,
@@ -83,6 +84,7 @@ export default function ProductsPage() {
 
   useEffect(() => {
     if (editing) {
+      slugManuallyEdited.current = true;
       form.reset({
         name: editing.name,
         slug: editing.slug,
@@ -96,6 +98,7 @@ export default function ProductsPage() {
       });
       setImageFiles(editing.images ?? []);
     } else {
+      slugManuallyEdited.current = false;
       form.reset({
         name: "",
         slug: "",
@@ -208,12 +211,18 @@ export default function ProductsPage() {
     }
   }
 
-  // Auto-generate slug from name
+  // Auto-generate the slug while creating until the user edits it manually.
   const watchedName = form.watch("name");
   useEffect(() => {
-    if (!editing) {
-      form.setValue("slug", watchedName.toLowerCase().replace(/\s+/g, "-"));
-    }
+    if (editing || slugManuallyEdited.current) return;
+    const slug = watchedName
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    form.setValue("slug", slug, { shouldValidate: true });
   }, [watchedName, editing, form]);
 
   return (
@@ -345,7 +354,14 @@ export default function ProductsPage() {
 
             <div className="space-y-2">
               <Label htmlFor="slug">Slug</Label>
-              <Input id="slug" {...form.register("slug")} />
+              <Input
+                id="slug"
+                {...form.register("slug", {
+                  onChange: () => {
+                    slugManuallyEdited.current = true;
+                  },
+                })}
+              />
               {form.formState.errors.slug && (
                 <p className="text-xs text-red-500">
                   {form.formState.errors.slug.message}
