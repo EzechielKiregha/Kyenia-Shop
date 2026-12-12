@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import Image from "next/image";
-import { MessageCircle, ShoppingBag } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import { PublicHeader } from "@/components/public-header";
 import { money } from "@/lib/numbers";
 import { Badge } from "@/components/ui/badge";
 import { AddToCartButton } from "./add-to-cart-button";
+import { ProductImageCarousel } from "@/components/product-image-carousel";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -54,23 +54,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     <main>
       <PublicHeader />
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:px-8">
-        {/* Image */}
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-pink-400/15 bg-zinc-100 shadow-pink dark:bg-zinc-800">
-          {product.images[0] ? (
-            <Image
-              src={product.images[0]}
-              alt={product.name}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              priority
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center">
-              <ShoppingBag className="h-24 w-24 text-pink-400/30" />
-            </div>
-          )}
-        </div>
+        <ProductImageCarousel images={product.images} alt={product.name} className="aspect-square rounded-3xl border border-pink-400/15 shadow-pink" sizes="(max-width: 1024px) 100vw, 50vw" />
 
         {/* Details */}
         <div className="flex flex-col justify-center">

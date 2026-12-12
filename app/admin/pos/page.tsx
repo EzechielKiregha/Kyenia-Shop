@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
+import { ProductImageCarousel } from "@/components/product-image-carousel";
 import {
   Minus,
   Plus,
@@ -473,14 +474,10 @@ export default function PosPage() {
                           });
                         }}
                       >
-                        <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
-                          {product.images[0] ? (
-                            <Image src={product.images[0]} alt={product.name} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
-                          ) : (
-                            <div className="grid h-full place-items-center text-pink-300 dark:text-pink-800"><Package className="size-10 stroke-[1.4]" /></div>
-                          )}
-                          {inCart && <Badge className="absolute right-3 top-3 bg-pink-600 text-white">{inCart.quantity}×</Badge>}
-                          {outOfStock && <Badge variant="destructive" className="absolute left-3 top-3">Rupture</Badge>}
+                        <div className="relative">
+                          <ProductImageCarousel images={product.images} alt={product.name} className="aspect-[4/3]" sizes="(max-width: 1024px) 50vw, 25vw" />
+                          {inCart && <Badge className="absolute right-3 top-3 z-10 bg-pink-600 text-white">{inCart.quantity}×</Badge>}
+                          {outOfStock && <Badge variant="destructive" className="absolute left-3 top-3 z-10">Rupture</Badge>}
                         </div>
                         <div className="p-4">
                           <p className="truncate font-medium">{product.name}</p>
