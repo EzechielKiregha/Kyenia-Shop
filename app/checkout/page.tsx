@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -36,6 +37,7 @@ type CheckoutForm = z.infer<typeof checkoutFormSchema>;
 const SHOP_PHONE = "250792893751";
 
 export default function CheckoutPage() {
+  const { data: session } = useSession();
   const { items, clearCart } = useCartStore();
   const [success, setSuccess] = useState(false);
   const [orderNumber, setOrderNumber] = useState("");
@@ -57,9 +59,21 @@ export default function CheckoutPage() {
     register,
     handleSubmit,
     formState: { errors },
+    setValue,
+    getValues,
   } = useForm<CheckoutForm>({
     resolver: zodResolver(checkoutFormSchema),
+    defaultValues: { fullName: "", phone: "", address: "", email: "" },
   });
+
+  useEffect(() => {
+    const user = session?.user;
+    if (!user) return;
+
+    if (!getValues("fullName") && user.name) setValue("fullName", user.name);
+    if (!getValues("phone") && user.phone) setValue("phone", user.phone);
+    if (!getValues("email") && user.email) setValue("email", user.email);
+  }, [session?.user, getValues, setValue]);
 
   const onSubmit = async (data: CheckoutForm) => {
     setLoading(true);
@@ -252,6 +266,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="address">Adresse</Label>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">Vos coordonnées sont préremplies. Saisissez une nouvelle adresse de livraison pour cette commande.</p>
                   <Input
                     id="address"
                     {...register("address")}
