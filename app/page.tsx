@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Dumbbell, Footprints, MessageCircle, PackageCheck, ShieldCheck, Shirt, Trophy, Zap } from "lucide-react";
@@ -30,8 +31,18 @@ export default function Home() {
     { id: "women", name: "Maillot — Femmes", slug: "maillot-femmes", image: null },
     { id: "gear", name: "Accessoires de sport", slug: "accessoires-sport", image: null },
   ];
-  const sportsProducts = products.filter((product) => /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test((product.category?.name ?? "") + " " + (product.category?.slug ?? "")));
-  const featured = sportsProducts[0];
+  const [featured, setFeatured] = useState<Product | undefined>();
+
+  useEffect(() => {
+    const availableProducts = productsData?.data ?? [];
+    const sportsProducts = availableProducts.filter((product) =>
+      /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test(
+        (product.category?.name ?? "") + " " + (product.category?.slug ?? ""),
+      ),
+    );
+    const candidates = sportsProducts.length ? sportsProducts : availableProducts;
+    setFeatured(candidates[Math.floor(Math.random() * candidates.length)]);
+  }, [productsData]);
   const heroImage = featured?.images?.[0] ?? "https://i.pinimg.com/736x/8f/fc/32/8ffc32a7a7cf492703d3356c41854a74.jpg";
 
   return (
