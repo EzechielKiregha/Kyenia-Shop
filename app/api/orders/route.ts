@@ -120,19 +120,29 @@ export async function POST(request: Request) {
       return created;
     });
 
-    const receiptUrl = await createReceipt({
-      number: order.orderNumber,
-      title: "Recu de commande",
-      customerName: order.customer.name,
-      total: money(order.total),
-      items: order.items.map((item) => ({
-        name: item.product.name,
-        quantity: item.quantity,
-        price: money(item.price),
-      })),
-    });
-
-    const updated = await prisma.order.update({ where: { id: order.id }, data: { receiptUrl } });
+    // The order and inventory are already committed. Receipt storage is a separate
+    // service, so a Blob failure must not make checkout look like it failed.
+    let updated = order;
+    try {
+      const receiptUrl = await createReceipt({
+        number: order.orderNumber,
+        title: "Recu de commande",
+        customerName: order.customer.name,
+        total: money(order.total),
+        items: order.items.map((item) => ({
+          name: item.product.name,
+          quantity: item.quantity,
+          price: money(item.price),
+        })),
+      });
+      updated = await prisma.order.update({
+        where: { id: order.id },
+        data: { receiptUrl },
+        include: { customer: true, items: { include: { product: true } } },
+      });
+    } catch (receiptError) {
+      console.error("[RECEIPT] Order saved, but receipt generation/storage failed:", receiptError);
+    }
 
     // Fire-and-forget order confirmation email
     if (order.customer.email) {

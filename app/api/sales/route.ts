@@ -77,20 +77,29 @@ export async function POST(request: Request) {
       return created;
     });
 
-    const receiptUrl = await createReceipt({
-      number: sale.saleNumber,
-      title: "Recu de vente",
-      customerName: sale.customerName,
-      paymentMethod: sale.paymentMethod,
-      total: money(sale.total),
-      items: sale.items.map((item) => ({
-        name: item.product.name,
-        quantity: item.quantity,
-        price: money(item.price),
-      })),
-    });
-
-    const updated = await prisma.sale.update({ where: { id: sale.id }, data: { receiptUrl } });
+    // Sale and inventory are committed; receipt storage is best effort.
+    let updated = sale;
+    try {
+      const receiptUrl = await createReceipt({
+        number: sale.saleNumber,
+        title: "Recu de vente",
+        customerName: sale.customerName,
+        paymentMethod: sale.paymentMethod,
+        total: money(sale.total),
+        items: sale.items.map((item) => ({
+          name: item.product.name,
+          quantity: item.quantity,
+          price: money(item.price),
+        })),
+      });
+      updated = await prisma.sale.update({
+        where: { id: sale.id },
+        data: { receiptUrl },
+        include: { items: { include: { product: true } } },
+      });
+    } catch (receiptError) {
+      console.error("[RECEIPT] Sale saved, but receipt generation/storage failed:", receiptError);
+    }
     return ok(updated, { status: 201 });
   } catch (error) {
     return fail(error);

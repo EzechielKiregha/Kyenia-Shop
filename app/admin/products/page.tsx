@@ -160,7 +160,7 @@ export default function ProductsPage() {
           if (!blobToken)
             throw new Error("NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN is missing.");
           const blob = await put(
-            `kyenia/products/images/${Date.now()}-${f.name}`,
+            `Bora/products/images/${Date.now()}-${f.name}`,
             f,
             {
               access: "public",

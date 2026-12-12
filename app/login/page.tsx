@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ export default function LoginPage() {
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/";
+  const requestedCallbackUrl = searchParams.get("callbackUrl");
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -32,21 +32,32 @@ function LoginContent() {
     setError("");
     setLoading(true);
 
-    const result = await signIn("credentials", {
-      login,
-      password,
-      redirect: false,
-    });
+    try {
+      const result = await signIn("credentials", {
+        login,
+        password,
+        redirect: false,
+      });
 
-    setLoading(false);
+      if (result?.error) {
+        setError("Identifiants incorrects. Veuillez réessayer.");
+        return;
+      }
 
-    if (result?.error) {
-      setError("Identifiants incorrects. Veuillez réessayer.");
-      return;
+      const session = await getSession();
+      const role = session?.user?.role;
+      const roleHome = role === "ADMIN" ? "/admin" : role === "CUSTOMER" ? "/customer" : "/";
+      const isSafeLocalPath = !!requestedCallbackUrl && requestedCallbackUrl.startsWith("/") && !requestedCallbackUrl.startsWith("//");
+      const roleCallbackPrefix = role === "ADMIN" ? "/admin" : role === "CUSTOMER" ? "/customer" : "";
+      const callbackMatchesRole = isSafeLocalPath && !!roleCallbackPrefix && (requestedCallbackUrl === roleCallbackPrefix || requestedCallbackUrl.startsWith(roleCallbackPrefix + "/"));
+
+      router.replace(callbackMatchesRole ? requestedCallbackUrl! : roleHome);
+      router.refresh();
+    } catch {
+      setError("Connexion impossible. Veuillez réessayer.");
+    } finally {
+      setLoading(false);
     }
-
-    router.push(callbackUrl);
-    router.refresh();
   };
 
   return (

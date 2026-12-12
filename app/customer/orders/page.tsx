@@ -59,8 +59,14 @@ export default function CustomerOrdersPage() {
               </div>
               {order.receiptUrl && (
                 <Button variant="outline" size="sm" asChild>
-                  <a href={order.receiptUrl} target="_blank" rel="noopener noreferrer">
-                    <Download className="mr-1 h-4 w-4" /> Reçu
+                  <a
+                    href={order.receiptUrl}
+                    download={"recu-" + order.orderNumber + ".pdf"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={"Télécharger le reçu de la commande " + order.orderNumber}
+                  >
+                    <Download className="mr-1 h-4 w-4" /> Télécharger le reçu
                   </a>
                 </Button>
               )}
