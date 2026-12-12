@@ -23,6 +23,7 @@ import {
   FileText,
   ArrowRight,
   Trophy,
+  Clock,
 } from "lucide-react";
 
 const STATUS_MAP: Record<
@@ -127,16 +128,24 @@ export default function AdminDashboardPage() {
       </section>
 
       {/* Stat cards */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
-          title="Revenus"
+          title="Revenus confirmés"
           value={money(data?.revenue ?? 0)}
           icon={DollarSign}
+          description="Ventes POS + commandes confirmées"
+        />
+        <StatCard
+          title="À confirmer"
+          value={money(data?.pendingOrderRevenue ?? 0)}
+          icon={Clock}
+          description={String(data?.pendingOrders ?? 0) + " commande(s) · exclues des revenus"}
         />
         <StatCard
           title="Commandes"
           value={String(data?.orders ?? 0)}
           icon={ShoppingCart}
+          description={String(data?.pendingOrders ?? 0) + " en attente de confirmation"}
         />
         <StatCard
           title="Clients"

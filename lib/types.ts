@@ -95,6 +95,8 @@ export type InventoryMovement = {
 
 export type DashboardData = {
   revenue: number;
+  pendingOrderRevenue: number;
+  pendingOrders: number;
   orders: number;
   customers: number;
   products: number;

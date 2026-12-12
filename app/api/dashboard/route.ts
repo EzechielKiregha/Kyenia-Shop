@@ -9,9 +9,14 @@ export async function GET() {
       where: { status: { notIn: [OrderStatus.CANCELLED, OrderStatus.PENDING] } },
       _sum: { total: true },
     });
+    const pendingOrderAgg = await prisma.order.aggregate({
+      where: { status: OrderStatus.PENDING },
+      _sum: { total: true },
+    });
 
-    const [orders, customers, products, salesTrend, recentOrders] = await Promise.all([
+    const [orders, pendingOrders, customers, products, salesTrend, recentOrders] = await Promise.all([
       prisma.order.count(),
+      prisma.order.count({ where: { status: OrderStatus.PENDING } }),
       prisma.user.count({ where: { role: "CUSTOMER" } }),
       prisma.product.count(),
       prisma.sale.findMany({
@@ -26,6 +31,8 @@ export async function GET() {
 
     return ok({
       revenue: Number((saleAgg._sum as { total?: unknown }).total ?? 0) + Number((orderAgg._sum as { total?: unknown }).total ?? 0),
+      pendingOrderRevenue: Number((pendingOrderAgg._sum as { total?: unknown }).total ?? 0),
+      pendingOrders,
       orders,
       customers,
       products,

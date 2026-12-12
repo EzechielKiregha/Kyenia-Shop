@@ -32,7 +32,8 @@ export default function CustomerDashboard() {
   });
 
   const orders: Order[] = data?.data || [];
-  const totalSpent = orders.filter((o) => o.status !== "CANCELLED").reduce((sum, o) => sum + Number(o.total), 0);
+  const confirmedOrders = orders.filter((o) => !["PENDING", "CANCELLED"].includes(o.status));
+  const totalSpent = confirmedOrders.reduce((sum, o) => sum + Number(o.total), 0);
   const pendingOrders = orders.filter((o) => !["DELIVERED", "CANCELLED"].includes(o.status)).length;
 
   if (isLoading) {
@@ -58,8 +59,8 @@ export default function CustomerDashboard() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard title="Total commandes" value={String(orders.length)} icon={ShoppingBag} />
-        <StatCard title="Total dépensé" value={money(totalSpent)} icon={DollarSign} />
-        <StatCard title="En cours" value={String(pendingOrders)} icon={Clock} />
+        <StatCard title="Total dépensé" value={money(totalSpent)} icon={DollarSign} description="Commandes confirmées uniquement" />
+        <StatCard title="En cours" value={String(pendingOrders)} icon={Clock} description={String(orders.filter((order) => order.status === "PENDING").length) + " en attente de confirmation"} />
       </div>
 
       <Card>
