@@ -28,7 +28,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   // ─── Header ──────────────────────────────────────────────────
   doc.setFontSize(22);
   doc.setFont("helvetica", "bold");
-  doc.setTextColor(212, 175, 55);
+  doc.setTextColor(236, 72, 153);
   doc.text("KYENIA SPORTS SHOP", PAGE_WIDTH / 2, y, { align: "center" });
   y += 8;
 
@@ -39,7 +39,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   y += 12;
 
   // Gold divider
-  doc.setDrawColor(212, 175, 55);
+  doc.setDrawColor(236, 72, 153);
   doc.line(MARGIN, y, PAGE_WIDTH - MARGIN, y);
   doc.setTextColor(0, 0, 0);
   y += 8;
@@ -86,7 +86,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
     }),
     headStyles: {
       fillColor: [30, 30, 30],
-      textColor: [212, 175, 55],
+      textColor: [236, 72, 153],
       fontStyle: "bold",
       fontSize: 9,
     },
@@ -138,7 +138,7 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
   y += 5;
   doc.text("KYENIA SPORTS SHOP  |  +250 792 893 751", PAGE_WIDTH / 2, y, { align: "center" });
   y += 8;
-  doc.setDrawColor(212, 175, 55);
+  doc.setDrawColor(236, 72, 153);
   doc.line(MARGIN + 20, y, PAGE_WIDTH - MARGIN - 20, y);
   y += 6;
   doc.setFontSize(7);
@@ -157,12 +157,22 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
     return `data:application/pdf;base64,${base64}`;
   }
 
-  // Upload to Vercel Blob
-  const blob = await put(`Bora/receipts/${input.number}.pdf`, pdfBuffer, {
+  // Upload to Vercel Blob using a readable, customer-specific filename.
+  const safeFilenamePart = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .toUpperCase();
+  const receiptFilename = `KYENIA-SPORTS-SHOP-${safeFilenamePart(input.customerName || "CLIENT")}-${safeFilenamePart(input.number)}.pdf`;
+
+  const blob = await put(`Bora/receipts/${receiptFilename}`, pdfBuffer, {
     access: "public",
     token: blobToken,
     ...(blobStoreId ? { storeId: blobStoreId } : {}),
     contentType: "application/pdf",
+    contentDisposition: `attachment; filename="${receiptFilename}"`,
   });
 
   return blob.url;

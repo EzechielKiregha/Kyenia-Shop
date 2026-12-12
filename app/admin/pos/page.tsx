@@ -340,8 +340,7 @@ export default function PosPage() {
                 {sale.receiptUrl && sale.receiptUrl.startsWith("http") ? (
                   <a
                     href={sale.receiptUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    download={"KYENIA-SPORTS-SHOP-" + (sale.customerName || "CLIENT").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toUpperCase() + "-" + sale.saleNumber + ".pdf"}
                     className="shrink-0 inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                   >
                     <Download className="size-3" />

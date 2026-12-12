@@ -61,9 +61,7 @@ export default function CustomerOrdersPage() {
                 <Button variant="outline" size="sm" asChild>
                   <a
                     href={order.receiptUrl}
-                    download={"recu-" + order.orderNumber + ".pdf"}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    download={"KYENIA-SPORTS-SHOP-" + (order.customer?.name || "CLIENT").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toUpperCase() + "-" + order.orderNumber + ".pdf"}
                     aria-label={"Télécharger le reçu de la commande " + order.orderNumber}
                   >
                     <Download className="mr-1 h-4 w-4" /> Télécharger le reçu
