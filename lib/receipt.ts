@@ -172,7 +172,6 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
     token: blobToken,
     ...(blobStoreId ? { storeId: blobStoreId } : {}),
     contentType: "application/pdf",
-    contentDisposition: `attachment; filename="${receiptFilename}"`,
   });
 
   return blob.url;
