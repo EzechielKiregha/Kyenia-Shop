@@ -23,6 +23,11 @@ export default function Home() {
   const { data: productsData, isLoading } = useProducts({ pageSize: 8 });
   const { data: categoriesData } = useCategories();
   const products: Product[] = productsData?.data ?? [];
+  const sportsProducts = products.filter((product) =>
+    /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test(
+      (product.category?.name ?? "") + " " + (product.category?.slug ?? ""),
+    ),
+  );
   const categories: Category[] = categoriesData ?? [];
   const sportsCategories = categories.filter((category) => /vareuse|sport|maillot|football|soccer|basket|jersey|running|fitness|gym|tennis/i.test(category.name + " " + category.slug));
   const homeCategories = sportsCategories.length ? sportsCategories : [
