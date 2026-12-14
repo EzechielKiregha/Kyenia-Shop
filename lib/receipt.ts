@@ -148,8 +148,8 @@ export async function createReceipt(input: ReceiptInput): Promise<string> {
 
   // ─── Generate PDF buffer ─────────────────────────────────────
   const pdfBuffer = Buffer.from(doc.output("arraybuffer"));
-  const blobToken = process.env.NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN ?? process.env.NEXT_PUBLIC_NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN;
-  const blobStoreId = process.env.NEXT_PUBLIC_BLOB_STORE_ID ?? process.env.NEXT_PUBLIC_NEXT_PUBLIC_BLOB_STORE_ID;
+  const blobToken = `${process.env.NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN}`;
+  const blobStoreId = `${process.env.NEXT_PUBLIC_BLOB_STORE_ID}`;
 
   // If no blob token, return a data URL
   if (!blobToken) {
