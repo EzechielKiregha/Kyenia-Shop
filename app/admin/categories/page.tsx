@@ -111,9 +111,9 @@ export default function CategoriesPage() {
       setIsUploading(true);
       let image = typeof imageFile === "string" ? imageFile : "";
       if (imageFile instanceof File) {
-        const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
-        const blobStoreId = process.env.BLOB_STORE_ID;
-        if (!blobToken) throw new Error("BLOB_READ_WRITE_TOKEN is missing.");
+        const blobToken = process.env.NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN;
+        const blobStoreId = process.env.NEXT_PUBLIC_BLOB_STORE_ID;
+        if (!blobToken) throw new Error("NEXT_PUBLIC_BLOB_READ_WRITE_TOKEN is missing.");
         const blob = await put(`Bora/categories/images/${Date.now()}-${imageFile.name}`, imageFile, {
           access: "public",
           token: blobToken,
