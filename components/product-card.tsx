@@ -40,7 +40,7 @@ export function ProductCard({ product }: ProductCardProps) {
       .join("\n");
 
     window.open(
-      `https://wa.me{encodeURIComponent(message)}`,
+      "https://wa.me/?text=" + encodeURIComponent(message),
       "_blank",
       "noopener,noreferrer",
     );
